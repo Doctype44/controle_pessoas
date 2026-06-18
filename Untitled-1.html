@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Connect</title>
+<style>
+  body {
+    margin:0; padding:0; font-family: Arial, sans-serif;
+    background: white; color: black;
+    display: flex; flex-direction: column; min-height: 100vh;
+  }
+  header {
+    background: #004aad; color: white; padding: 1rem; text-align: center;
+  }
+  main {
+    flex: 1; display: flex; justify-content: center; align-items: center; padding: 2rem;
+  }
+  .box {
+    border: 2px solid #004aad; border-radius: 10px; padding: 2rem;
+    width: 320px; box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  .box h2 {
+    margin-bottom: 1rem; color: #004aad;
+  }
+  input[type=text], input[type=password] {
+    width: 100%; padding: 10px; margin-bottom: 1rem;
+    border: 1px solid #ccc; border-radius: 5px;
+    font-size: 1rem;
+  }
+  button {
+    width: 100%; background: #004aad; color: white; border: none; padding: 10px;
+    font-size: 1rem; border-radius: 5px; cursor: pointer;
+  }
+  button:hover {
+    background: black;
+  }
+  #people-list {
+    list-style: none; padding-left: 0;
+  }
+  #people-list li {
+    padding: 8px; border-bottom: 1px solid #ccc;
+  }
+  .hidden {
+    display: none;
+  }
+  footer {
+    background: black; color: white; text-align: center; padding: 1rem;
+  }
+</style>
+</head>
+<body>
+<header><h1>Connect</h1></header>
+<main>
+  <section id="login-section" class="box">
+    <h2>Login</h2>
+    <form id="login-form">
+      <input type="text" id="username" placeholder="Usuário" required />
+      <input type="password" id="password" placeholder="Senha" required />
+      <button type="submit">Entrar</button>
+    </form>
+    <p id="login-error" style="color:red;"></p>
+  </section>
+
+  <section id="people-section" class="box hidden">
+    <h2>Pessoas</h2>
+    <ul id="people-list"></ul>
+    <button id="logout-btn" style="margin-top:1rem;">Sair</button>
+  </section>
+</main>
+<footer>© 2025 Connect</footer>
+
+<script>
+  const loginSection = document.getElementById('login-section');
+  const peopleSection = document.getElementById('people-section');
+  const loginForm = document.getElementById('login-form');
+  const loginError = document.getElementById('login-error');
+  const peopleList = document.getElementById('people-list');
+  const logoutBtn = document.getElementById('logout-btn');
+
+  // Dados de exemplo para lista de pessoas
+  const pessoasDemo = [
+    {nome: 'João Silva', email: 'joao@example.com'},
+    {nome: 'Maria Santos', email: 'maria@example.com'},
+    {nome: 'Pedro Almeida', email: 'pedro@example.com'}
+  ];
+
+  loginForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const user = document.getElementById('username').value.trim();
+    const pass = document.getElementById('password').value.trim();
+
+    // Login fake: usuário admin e senha admin123
+    if(user === 'admin' && pass === 'admin123') {
+      loginSection.classList.add('hidden');
+      peopleSection.classList.remove('hidden');
+      loginError.textContent = '';
+      mostrarPessoas(pessoasDemo);
+    } else {
+      loginError.textContent = 'Usuário ou senha inválidos.';
+    }
+  });
+
+  logoutBtn.addEventListener('click', () => {
+    peopleSection.classList.add('hidden');
+    loginSection.classList.remove('hidden');
+    loginForm.reset();
+  });
+
+  function mostrarPessoas(pessoas) {
+    peopleList.innerHTML = '';
+    pessoas.forEach(p => {
+      const li = document.createElement('li');
+      li.textContent = `${p.nome} - ${p.email}`;
+      peopleList.appendChild(li);
+    });
+  }
+</script>
+</body>
+</html>
